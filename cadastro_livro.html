@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="estilos_base.css">
+    <link rel="stylesheet" href="cadastro_livro.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <title>Cadastrar livro - Biblioteca</title>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <a href="inicio.html">
+                <img src="./img/logo.png.png" alt="logo">
+            </a>
+        </div>
+        <div class="nome">
+            <h1>Biblioteca</h1>
+        </div>
+        <div class="horario">
+            <div class="data">
+                <h3>29/11/2026</h3>
+            </div>
+            <div class="hora">
+                <h3>14:30</h3>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <aside class="barra-lateral" aria-label="Menu principal">
+            <nav class="menu-lateral">
+                <a href="pedidos.html" class="item-menu">
+                    <i data-lucide="clipboard-list"></i>
+                    <span>Pedidos</span>
+                </a>
+                <a href="cadastro_livro.html" class="item-menu ativo">
+                    <i data-lucide="file-plus-2"></i>
+                    <span>Cadastrar livro</span>
+                </a>
+                <a href="ver_livros.html" class="item-menu">
+                    <i data-lucide="book-open"></i>
+                    <span>Ver livros</span>
+                </a>
+                <a href="perfil.html" class="item-menu">
+                    <i data-lucide="user"></i>
+                    <span>Perfil</span>
+                </a>
+            </nav>
+        </aside>
+
+        <div class="conteudo">
+            <h2>Cadastrar livro</h2>
+
+            <div class="card-formulario">
+                <h3>Informações do livro</h3>
+                <div class="linha-divisor"></div>
+
+                <div class="campo-form">
+                    <label for="nome-livro"><span>Nome do livro</span></label>
+                    <input
+                        type="text"
+                        id="nome-livro"
+                        class="input-campo"
+                        placeholder="Digite o nome do livro"
+                    >
+                </div>
+
+                <div class="grade-livro-detalhes">
+                    <div class="campo-form">
+                        <label for="autor-livro"><span>Autor</span></label>
+                        <input
+                            type="text"
+                            id="autor-livro"
+                            class="input-campo"
+                            placeholder="Nome do autor"
+                        >
+                    </div>
+
+                    <div class="campo-form">
+                        <label for="ano-livro"><span>Ano</span></label>
+                        <input
+                            type="number"
+                            id="ano-livro"
+                            class="input-campo"
+                            placeholder="Ex.: 2024"
+                            min="1000"
+                            max="2099"
+                        >
+                    </div>
+
+                    <div class="campo-form">
+                        <label for="editora-livro"><span>Editora</span></label>
+                        <input
+                            type="text"
+                            id="editora-livro"
+                            class="input-campo"
+                            placeholder="Nome da editora"
+                        >
+                    </div>
+
+                    <div class="campo-form">
+                        <label for="genero-livro"><span>Gênero</span></label>
+                        <select id="genero-livro" class="input-campo">
+                            <option value="">Selecione</option>
+                            <option value="romance">Romance</option>
+                            <option value="ficcao">Ficção</option>
+                            <option value="fantasia">Fantasia</option>
+                            <option value="historia">História</option>
+                            <option value="biografia">Biografia</option>
+                            <option value="tecnico">Técnico / Acadêmico</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-formulario">
+                <h3>Informações do estoque</h3>
+                <div class="linha-divisor"></div>
+
+                <div class="grade-estoque">
+                    <div class="campo-form">
+                        <label for="qtd-recebida"><span>Quantidade recebida</span></label>
+                        <input
+                            type="number"
+                            id="qtd-recebida"
+                            class="input-campo"
+                            placeholder="0"
+                            min="0"
+                        >
+                    </div>
+
+                    <div class="campo-form">
+                        <label for="qtd-disponivel"><span>Quantidade disponível</span></label>
+                        <input
+                            type="number"
+                            id="qtd-disponivel"
+                            class="input-campo"
+                            placeholder="0"
+                            min="0"
+                        >
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-localizacao">
+                <h3>Localização do livro</h3>
+
+                <div class="grade-localizacao">
+                    <div class="campo-form">
+                        <label for="corredor-livro"><span>Corredor</span></label>
+                        <input
+                            type="text"
+                            id="corredor-livro"
+                            class="input-campo input-localizacao"
+                            placeholder="Ex.: A"
+                        >
+                    </div>
+
+                    <div class="campo-form">
+                        <label for="estante-livro"><span>Estante</span></label>
+                        <input
+                            type="text"
+                            id="estante-livro"
+                            class="input-campo input-localizacao"
+                            placeholder="Ex.: 02"
+                        >
+                    </div>
+
+                    <div class="campo-form">
+                        <label for="prateleira-livro"><span>Prateleira</span></label>
+                        <input
+                            type="text"
+                            id="prateleira-livro"
+                            class="input-campo input-localizacao"
+                            placeholder="Ex.: 04"
+                        >
+                    </div>
+                </div>
+            </div>
+
+            <div class="acoes-formulario">
+                <button type="button" class="btn-cancelar">Cancelar</button>
+                <button type="button" class="btn-limpar">Limpar formulário</button>
+                <button type="button" class="btn-cadastrar">Cadastrar livro</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

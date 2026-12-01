@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="estilos_base.css">
+    <link rel="stylesheet" href="perfil.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <title>Perfil - Biblioteca</title>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <a href="inicio.html">
+                <img src="./img/logo.png.png" alt="logo">
+            </a>
+        </div>
+        <div class="nome">
+            <h1>Biblioteca</h1>
+        </div>
+        <div class="horario">
+            <div class="data">
+                <h3>29/11/2026</h3>
+            </div>
+            <div class="hora">
+                <h3>14:30</h3>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <aside class="barra-lateral" aria-label="Menu principal">
+            <nav class="menu-lateral">
+                <a href="pedidos.html" class="item-menu">
+                    <i data-lucide="clipboard-list"></i>
+                    <span>Pedidos</span>
+                </a>
+                <a href="cadastro_livro.html" class="item-menu">
+                    <i data-lucide="file-plus-2"></i>
+                    <span>Cadastrar livro</span>
+                </a>
+                <a href="ver_livros.html" class="item-menu">
+                    <i data-lucide="book-open"></i>
+                    <span>Ver livros</span>
+                </a>
+                <a href="perfil.html" class="item-menu ativo">
+                    <i data-lucide="user"></i>
+                    <span>Perfil</span>
+                </a>
+            </nav>
+        </aside>
+
+        <div class="conteudo">
+            <h2>Perfil</h2>
+
+            <div class="card-usuario">
+                <div class="avatar-usuario">
+                    <span>MS</span>
+                </div>
+                <div class="info-usuario">
+                    <h3>Maria da Silva</h3>
+                    <span>Bibliotecária responsável</span>
+                </div>
+            </div>
+
+            <div class="card-secao">
+                <h3>Dados pessoais</h3>
+                <div class="linha-divisor"></div>
+
+                <div class="grade-dados-topo">
+                    <div class="campo-dado">
+                        <span class="rotulo-dado">Nome completo</span>
+                        <span class="valor-dado">Maria da Silva Santos</span>
+                    </div>
+
+                    <div class="campo-dado">
+                        <span class="rotulo-dado">E-mail</span>
+                        <span class="valor-dado">maria@biblioteca.com</span>
+                    </div>
+
+                    <div class="campo-dado">
+                        <span class="rotulo-dado">Telefone</span>
+                        <span class="valor-dado">(11) 91234-5678</span>
+                    </div>
+
+                    <div class="campo-dado">
+                        <span class="rotulo-dado">CPF ou identificação</span>
+                        <span class="valor-dado">000.000.000-00</span>
+                    </div>
+                </div>
+
+                <div class="grade-dados-baixo">
+                    <div class="campo-dado">
+                        <span class="rotulo-dado">Cargo ou função</span>
+                        <span class="valor-dado">Bibliotecária</span>
+                    </div>
+
+                    <div class="campo-dado">
+                        <span class="rotulo-dado">Data de cadastro</span>
+                        <span class="valor-dado">10/03/2026</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-secao">
+                <h3>Configurações</h3>
+                <div class="linha-divisor"></div>
+
+                <div class="acoes-configuracoes">
+                    <button type="button" class="btn-editar-perfil">Editar perfil</button>
+                    <button type="button" class="btn-ver-senha">Ver senha</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

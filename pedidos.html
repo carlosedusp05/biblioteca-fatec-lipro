@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="estilos_base.css">
+    <link rel="stylesheet" href="pedidos.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <title>Pedidos - Biblioteca</title>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <a href="inicio.html">
+                <img src="./img/logo.png.png" alt="logo">
+            </a>
+        </div>
+        <div class="nome">
+            <h1>Biblioteca</h1>
+        </div>
+        <div class="horario">
+            <div class="data">
+                <h3>29/11/2026</h3>
+            </div>
+            <div class="hora">
+                <h3>14:30</h3>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <aside class="barra-lateral" aria-label="Menu principal">
+            <nav class="menu-lateral">
+                <a href="pedidos.html" class="item-menu ativo">
+                    <i data-lucide="clipboard-list"></i>
+                    <span>Pedidos</span>
+                </a>
+                <a href="cadastro_livro.html" class="item-menu">
+                    <i data-lucide="file-plus-2"></i>
+                    <span>Cadastrar livro</span>
+                </a>
+                <a href="ver_livros.html" class="item-menu">
+                    <i data-lucide="book-open"></i>
+                    <span>Ver livros</span>
+                </a>
+                <a href="perfil.html" class="item-menu">
+                    <i data-lucide="user"></i>
+                    <span>Perfil</span>
+                </a>
+            </nav>
+        </aside>
+
+        <div class="conteudo">
+            <div class="topo-pedidos">
+                <h2>Pedidos</h2>
+                <a href="novo_pedidos.html">
+                    <button type="button" class="btn-novo-pedido">Novo pedido</button>
+                </a>
+            </div>
+
+            <div class="caixa-busca">
+                <label for="buscar-pedido"><span>Buscar pedido</span></label>
+                <input
+                    type="text"
+                    id="buscar-pedido"
+                    class="input-busca"
+                    placeholder="Pesquisar por cliente ou livro..."
+                >
+            </div>
+
+            <div class="caixa-tabela">
+                <table class="tabela-pedidos">
+                    <thead>
+                        <tr>
+                            <th>Cliente</th>
+                            <th>Livro</th>
+                            <th>Autor</th>
+                            <th>Qtd.</th>
+                            <th>Data do pedido</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span>Ana Souza</span></td>
+                            <td><span>Dom Casmurro</span></td>
+                            <td><span>Machado de Assis</span></td>
+                            <td><span>1</span></td>
+                            <td><span>20/11/2026</span></td>
+                            <td>
+                                <button type="button" class="btn-excluir">Excluir</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span>Bruno Lima</span></td>
+                            <td><span>Capitães da Areia</span></td>
+                            <td><span>Jorge Amado</span></td>
+                            <td><span>2</span></td>
+                            <td><span>21/11/2026</span></td>
+                            <td>
+                                <button type="button" class="btn-excluir">Excluir</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span>Carla Dias</span></td>
+                            <td><span>O Cortiço</span></td>
+                            <td><span>Aluísio Azevedo</span></td>
+                            <td><span>1</span></td>
+                            <td><span>22/11/2026</span></td>
+                            <td>
+                                <button type="button" class="btn-excluir">Excluir</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span>Diego Rocha</span></td>
+                            <td><span>Vidas Secas</span></td>
+                            <td><span>Graciliano Ramos</span></td>
+                            <td><span>1</span></td>
+                            <td><span>23/11/2026</span></td>
+                            <td>
+                                <button type="button" class="btn-excluir">Excluir</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

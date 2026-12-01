@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="estilos_base.css">
+    <link rel="stylesheet" href="novo_pedidos.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <title>Novo pedido - Biblioteca</title>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <a href="inicio.html">
+                <img src="./img/logo.png.png" alt="logo">
+            </a>
+        </div>
+        <div class="nome">
+            <h1>Biblioteca</h1>
+        </div>
+        <div class="horario">
+            <div class="data">
+                <h3>29/11/2026</h3>
+            </div>
+            <div class="hora">
+                <h3>14:30</h3>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <aside class="barra-lateral" aria-label="Menu principal">
+            <nav class="menu-lateral">
+                <a href="pedidos.html" class="item-menu ativo">
+                    <i data-lucide="clipboard-list"></i>
+                    <span>Pedidos</span>
+                </a>
+                <a href="cadastro_livro.html" class="item-menu">
+                    <i data-lucide="file-plus-2"></i>
+                    <span>Cadastrar livro</span>
+                </a>
+                <a href="ver_livros.html" class="item-menu">
+                    <i data-lucide="book-open"></i>
+                    <span>Ver livros</span>
+                </a>
+                <a href="perfil.html" class="item-menu">
+                    <i data-lucide="user"></i>
+                    <span>Perfil</span>
+                </a>
+            </nav>
+        </aside>
+
+        <div class="conteudo">
+            <h2>Novo pedido</h2>
+
+            <div class="card-formulario">
+                <h3>Dados do cliente</h3>
+                <div class="linha-divisor"></div>
+
+                <div class="grade-cliente">
+                    <div class="campo-form">
+                        <label for="nome-cliente"><span>Nome completo</span></label>
+                        <input
+                            type="text"
+                            id="nome-cliente"
+                            class="input-campo"
+                            placeholder="Digite o nome completo"
+                        >
+                    </div>
+
+                    <div class="campo-form">
+                        <label for="telefone-cliente"><span>Telefone</span></label>
+                        <input
+                            type="tel"
+                            id="telefone-cliente"
+                            class="input-campo"
+                            placeholder="(11) 99999-9999"
+                        >
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-formulario">
+                <h3>Dados do pedido</h3>
+                <div class="linha-divisor"></div>
+
+                <div class="grade-pedido-topo">
+                    <div class="campo-form">
+                        <label for="livro-solicitado"><span>Livro solicitado</span></label>
+                        <input
+                            type="text"
+                            id="livro-solicitado"
+                            class="input-campo"
+                            value="Dom Casmurro"
+                        >
+                    </div>
+
+                    <div class="campo-form">
+                        <label for="autor-livro"><span>Autor</span></label>
+                        <input
+                            type="text"
+                            id="autor-livro"
+                            class="input-campo"
+                            value="Machado de Assis"
+                        >
+                    </div>
+
+                    <div class="campo-form">
+                        <label for="qtd-exemplares"><span>Quantidade de exemplares</span></label>
+                        <input
+                            type="number"
+                            id="qtd-exemplares"
+                            class="input-campo"
+                            min="1"
+                            value="1"
+                        >
+                    </div>
+                </div>
+
+                <div class="grade-pedido-datas">
+                    <div class="campo-form">
+                        <label for="data-pedido"><span>Data do pedido</span></label>
+                        <input
+                            type="date"
+                            id="data-pedido"
+                            class="input-campo"
+                        >
+                    </div>
+
+                    <div class="campo-form">
+                        <label for="data-prevista"><span>Data prevista (devolução ou retirada)</span></label>
+                        <input
+                            type="date"
+                            id="data-prevista"
+                            class="input-campo"
+                        >
+                    </div>
+                </div>
+            </div>
+
+            <div class="acoes-formulario">
+                <button type="button" class="btn-cancelar">Cancelar</button>
+                <button type="button" class="btn-registrar">Registrar pedido</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="estilos_base.css">
+    <link rel="stylesheet" href="inicio.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <title>Biblioteca</title>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <a href="inicio.html">
+                <img src="./img/logo.png.png" alt="logo">
+            </a>
+        </div>
+        <div class="nome">
+            <h1>Biblioteca</h1>
+        </div>
+        <div class="horario">
+            <div class="data">
+                <h3>29/11/2026</h3>
+            </div>
+            <div class="hora">
+                <h3>14:30</h3>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <aside class="barra-lateral" aria-label="Menu principal">
+            <nav class="menu-lateral">
+                <a href="pedidos.html" class="item-menu">
+                    <i data-lucide="clipboard-list"></i>
+                    <span>Pedidos</span>
+                </a>
+                <a href="cadastro_livro.html" class="item-menu">
+                    <i data-lucide="file-plus-2"></i>
+                    <span>Cadastrar livro</span>
+                </a>
+                <a href="ver_livros.html" class="item-menu">
+                    <i data-lucide="book-open"></i>
+                    <span>Ver livros</span>
+                </a>
+                <a href="perfil.html" class="item-menu">
+                    <i data-lucide="user"></i>
+                    <span>Perfil</span>
+                </a>
+            </nav>
+        </aside>
+
+        <div class="conteudo">
+            <h2>Início</h2>
+
+            <div class="cards-metricas">
+                <div class="card-metrica">
+                    <span>Livros cadastrados</span>
+                    <h3>248</h3>
+                </div>
+                <div class="card-metrica">
+                    <span>Exemplares no estoque</span>
+                    <h3>812</h3>
+                </div>
+                <div class="card-metrica">
+                    <span>Livros disponíveis</span>
+                    <h3>196</h3>
+                </div>
+                <div class="card-metrica">
+                    <span>Pedidos</span>
+                    <h3>14</h3>
+                </div>
+            </div>
+
+            <div class="painel-meio">
+                <div class="caixa-pedidos">
+                    <h3>Últimos pedidos</h3>
+
+                    <div class="lista-pedidos">
+                        <div class="item-pedido">
+                            <span><strong>Ana Souza</strong> — Dom Casmurro</span>
+                        </div>
+                        <div class="item-pedido">
+                            <span><strong>Bruno Lima</strong> — Capitães da Areia</span>
+                        </div>
+                        <div class="item-pedido">
+                            <span><strong>Carla Dias</strong> — O Cortiço</span>
+                        </div>
+                        <div class="item-pedido">
+                            <span><strong>Diego Rocha</strong> — Vidas Secas</span>
+                        </div>
+                    </div>
+
+                    <button type="button" class="btn-ver-pedidos">Ver todos os pedidos</button>
+                </div>
+
+                <div class="caixa-info">
+                    <h3>Informações importantes</h3>
+
+                    <ul>
+                        <li><span>Horário de atendimento: segunda a sexta, das 8h às 18h.</span></li>
+                        <li><span>Prazo padrão de devolução: 14 dias.</span></li>
+                        <li><span>Confira a localização (corredor, estante e prateleira) antes de separar o livro.</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="secao-atalhos">
+                <h3>Atalhos</h3>
+
+                <div class="grade-atalhos">
+                    <button type="button" class="btn-atalho">Pedidos</button>
+                    <button type="button" class="btn-atalho">Cadastrar livro</button>
+                    <button type="button" class="btn-atalho">Ver livros</button>
+                    <button type="button" class="btn-atalho">Perfil</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

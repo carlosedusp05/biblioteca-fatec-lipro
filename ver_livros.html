@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="estilos_base.css">
+    <link rel="stylesheet" href="ver_livros.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <title>Ver livros - Biblioteca</title>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <a href="inicio.html">
+                <img src="./img/logo.png.png" alt="logo">
+            </a>
+        </div>
+        <div class="nome">
+            <h1>Biblioteca</h1>
+        </div>
+        <div class="horario">
+            <div class="data">
+                <h3>29/11/2026</h3>
+            </div>
+            <div class="hora">
+                <h3>14:30</h3>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <aside class="barra-lateral" aria-label="Menu principal">
+            <nav class="menu-lateral">
+                <a href="pedidos.html" class="item-menu">
+                    <i data-lucide="clipboard-list"></i>
+                    <span>Pedidos</span>
+                </a>
+                <a href="cadastro_livro.html" class="item-menu">
+                    <i data-lucide="file-plus-2"></i>
+                    <span>Cadastrar livro</span>
+                </a>
+                <a href="ver_livros.html" class="item-menu ativo">
+                    <i data-lucide="book-open"></i>
+                    <span>Ver livros</span>
+                </a>
+                <a href="perfil.html" class="item-menu">
+                    <i data-lucide="user"></i>
+                    <span>Perfil</span>
+                </a>
+            </nav>
+        </aside>
+
+        <div class="conteudo">
+            <div class="topo-livros">
+                <h2>Livros cadastrados</h2>
+                <button type="button" class="btn-cadastrar-livro">Cadastrar livro</button>
+            </div>
+
+            <div class="caixa-busca">
+                <label for="buscar-livro"><span>Buscar livro</span></label>
+                <input
+                    type="text"
+                    id="buscar-livro"
+                    class="input-busca"
+                    placeholder="Pesquisar por nome ou autor do livro..."
+                >
+            </div>
+
+            <div class="grade-livros">
+                <div class="card-livro">
+                    <div class="topo-card-livro">
+                        <h3>Dom Casmurro</h3>
+                        <span class="status-livro disponivel">Disponível</span>
+                    </div>
+
+                    <div class="autor-livro">
+                        <span>Machado de Assis</span>
+                    </div>
+
+                    <div class="detalhes-livro">
+                        <div class="linha-detalhe">
+                            <span><strong>Editora:</strong> Editora Exemplo</span>
+                        </div>
+                        <div class="linha-detalhe">
+                            <span><strong>Ano:</strong> 1899</span>
+                        </div>
+                        <div class="linha-detalhe">
+                            <span><strong>Disponíveis:</strong> 3 de 5 exemplares</span>
+                        </div>
+                    </div>
+
+                    <div class="box-localizacao">
+                        <span>Corredor <strong>A</strong></span>
+                        <span>Estante <strong>02</strong></span>
+                        <span>Prateleira <strong>04</strong></span>
+                    </div>
+
+                    <div class="acoes-card-livro">
+                        <button type="button" class="btn-pedir">Pedir</button>
+                        <button type="button" class="btn-excluir">Excluir</button>
+                    </div>
+                </div>
+
+                <div class="card-livro">
+                    <div class="topo-card-livro">
+                        <h3>Capitães da Areia</h3>
+                        <span class="status-livro indisponivel">Indisponível</span>
+                    </div>
+
+                    <div class="autor-livro">
+                        <span>Jorge Amado</span>
+                    </div>
+
+                    <div class="detalhes-livro">
+                        <div class="linha-detalhe">
+                            <span><strong>Editora:</strong> Companhia das Letras</span>
+                        </div>
+                        <div class="linha-detalhe">
+                            <span><strong>Ano:</strong> 1937</span>
+                        </div>
+                        <div class="linha-detalhe">
+                            <span><strong>Disponíveis:</strong> 0 de 4 exemplares</span>
+                        </div>
+                    </div>
+
+                    <div class="box-localizacao">
+                        <span>Corredor <strong>B</strong></span>
+                        <span>Estante <strong>05</strong></span>
+                        <span>Prateleira <strong>01</strong></span>
+                    </div>
+
+                    <div class="acoes-card-livro">
+                        <button type="button" class="btn-pedir">Pedir</button>
+                        <button type="button" class="btn-excluir">Excluir</button>
+                    </div>
+                </div>
+
+                <div class="card-livro">
+                    <div class="topo-card-livro">
+                        <h3>Vidas Secas</h3>
+                        <span class="status-livro disponivel">Disponível</span>
+                    </div>
+
+                    <div class="autor-livro">
+                        <span>Graciliano Ramos</span>
+                    </div>
+
+                    <div class="detalhes-livro">
+                        <div class="linha-detalhe">
+                            <span><strong>Editora:</strong> Record</span>
+                        </div>
+                        <div class="linha-detalhe">
+                            <span><strong>Ano:</strong> 1938</span>
+                        </div>
+                        <div class="linha-detalhe">
+                            <span><strong>Disponíveis:</strong> 2 de 3 exemplares</span>
+                        </div>
+                    </div>
+
+                    <div class="box-localizacao">
+                        <span>Corredor <strong>A</strong></span>
+                        <span>Estante <strong>03</strong></span>
+                        <span>Prateleira <strong>02</strong></span>
+                    </div>
+
+                    <div class="acoes-card-livro">
+                        <button type="button" class="btn-pedir">Pedir</button>
+                        <button type="button" class="btn-excluir">Excluir</button>
+                    </div>
+                </div>
+
+                <div class="card-livro">
+                    <div class="topo-card-livro">
+                        <h3>O Cortiço</h3>
+                        <span class="status-livro disponivel">Disponível</span>
+                    </div>
+
+                    <div class="autor-livro">
+                        <span>Aluísio Azevedo</span>
+                    </div>
+
+                    <div class="detalhes-livro">
+                        <div class="linha-detalhe">
+                            <span><strong>Editora:</strong> Ática</span>
+                        </div>
+                        <div class="linha-detalhe">
+                            <span><strong>Ano:</strong> 1890</span>
+                        </div>
+                        <div class="linha-detalhe">
+                            <span><strong>Disponíveis:</strong> 6 de 6 exemplares</span>
+                        </div>
+                    </div>
+
+                    <div class="box-localizacao">
+                        <span>Corredor <strong>C</strong></span>
+                        <span>Estante <strong>01</strong></span>
+                        <span>Prateleira <strong>03</strong></span>
+                    </div>
+
+                    <div class="acoes-card-livro">
+                        <button type="button" class="btn-pedir">Pedir</button>
+                        <button type="button" class="btn-excluir">Excluir</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
