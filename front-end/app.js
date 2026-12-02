@@ -25,6 +25,10 @@ document.addEventListener("DOMContentLoaded", () => {
     carregarDashboardInicio();
     carregarTelaPedidos();
     configurarNovoPedido();
+    configurarCadastroLivro();
+    carregarTelaVerLivros();
+    carregarTelaPerfil();
+    configurarLogin();
 
     // Botão "Ver todos os pedidos"
     const btnVerPedidos = document.querySelector(".btn-ver-pedidos");
@@ -112,23 +116,6 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
     }
-
-    // Botão "Ver senha" (perfil.html)
-    const spanSenha = document.getElementById("valor-senha");
-    const btnVerSenha = document.querySelector(".btn-ver-senha");
-    if (spanSenha && btnVerSenha) {
-        const senhaReal = spanSenha.textContent.trim();
-        const senhaOculta = "*".repeat(senhaReal.length || 6);
-        let senhaVisivel = false;
-
-        spanSenha.textContent = senhaOculta;
-
-        btnVerSenha.addEventListener("click", () => {
-            senhaVisivel = !senhaVisivel;
-            spanSenha.textContent = senhaVisivel ? senhaReal : senhaOculta;
-            btnVerSenha.textContent = senhaVisivel ? "Ocultar senha" : "Ver senha";
-        });
-    }
 });
 
 const API_URL = "http://localhost:8080/api";
@@ -205,12 +192,21 @@ async function carregarDashboardInicio() {
         }
 
         if (listaUltimosPedidos) {
+            listaUltimosPedidos.replaceChildren();
             const ultimos = pedidos.slice(0, 4);
-            listaUltimosPedidos.innerHTML = ultimos.map((p) => `
-                <div class="item-pedido">
-                    <span><strong>${p.nome_cliente}</strong> — ${p.nome_livro}</span>
-                </div>
-            `).join("");
+
+            ultimos.forEach((p) => {
+                const divItem = document.createElement("div");
+                divItem.className = "item-pedido";
+
+                const span = document.createElement("span");
+                const strong = document.createElement("strong");
+                strong.textContent = p.nome_cliente ?? "";
+
+                span.append(strong, document.createTextNode(` — ${p.nome_livro ?? ""}`));
+                divItem.appendChild(span);
+                listaUltimosPedidos.appendChild(divItem);
+            });
         }
     } catch (erro) {
         console.error("Erro ao carregar dados do início:", erro);
@@ -327,7 +323,7 @@ async function carregarTelaPedidos() {
     }
 }
 
-async function configurarNovoPedido() {
+function configurarNovoPedido() {
     const inputNomeCliente = document.getElementById("nome-cliente");
     const inputTelefoneCliente = document.getElementById("telefone-cliente");
     const inputLivroSolicitado = document.getElementById("livro-solicitado");
@@ -340,6 +336,11 @@ async function configurarNovoPedido() {
     if (!btnRegistrar || !inputNomeCliente) return;
 
     btnRegistrar.addEventListener("click", async () => {
+        const idBibliotecariaSalvo = Number(localStorage.getItem("id_bibliotecaria_ativa"));
+        const idBibliotecaria = Number.isInteger(idBibliotecariaSalvo) && idBibliotecariaSalvo > 0
+            ? idBibliotecariaSalvo
+            : 1;
+
         const payload = {
             nome_cliente: inputNomeCliente.value.trim(),
             telefone_cliente: inputTelefoneCliente ? inputTelefoneCliente.value.trim() : "",
@@ -348,6 +349,7 @@ async function configurarNovoPedido() {
             quantidade: inputQtdExemplares ? Number(inputQtdExemplares.value) : 1,
             data_pedido: inputDataPedido ? inputDataPedido.value : "",
             data_devolucao: inputDataPrevista ? inputDataPrevista.value : "",
+            id_bibliotecaria: idBibliotecaria,
         };
 
         try {
@@ -359,6 +361,350 @@ async function configurarNovoPedido() {
             window.location.href = "pedidos.html";
         } catch (erro) {
             alert(erro.message || "Erro ao registrar pedido.");
+        }
+    });
+}
+
+function configurarCadastroLivro() {
+    const btnCadastrar =
+        document.getElementById("btn-cadastrar-livro") ||
+        document.querySelector(".btn-cadastrar");
+    if (!btnCadastrar) return;
+
+    btnCadastrar.addEventListener("click", async () => {
+        const nome = document.getElementById("nome-livro")?.value.trim() || "";
+        const autor = document.getElementById("autor-livro")?.value.trim() || "";
+        const ano = Number(document.getElementById("ano-livro")?.value || 0);
+        const editora = document.getElementById("editora-livro")?.value.trim() || "";
+        const genero = document.getElementById("genero-livro")?.value.trim() || "";
+        const qtdEstoque = Number(document.getElementById("qtd-recebida")?.value || 0);
+        const qtdDisponivel = Number(document.getElementById("qtd-disponivel")?.value || 0);
+        const corredor = document.getElementById("corredor-livro")?.value.trim() || "";
+        const estante = document.getElementById("estante-livro")?.value.trim() || "";
+        const prateleira = document.getElementById("prateleira-livro")?.value.trim() || "";
+
+        if (!nome || !autor || qtdEstoque <= 0) {
+            alert("Preencha pelo menos Nome do livro, Autor e Quantidade recebida.");
+            return;
+        }
+
+        const payload = {
+            nome,
+            autor,
+            ano,
+            editora,
+            genero,
+            qtd_estoque: qtdEstoque,
+            qtd_disponivel: qtdDisponivel,
+            corredor,
+            estante,
+            prateleira,
+        };
+
+        try {
+            await cadastrarLivro(payload);
+            alert("Livro cadastrado com sucesso!");
+            window.location.href = "ver_livros.html";
+        } catch (erro) {
+            alert(erro.message || "Erro ao cadastrar livro.");
+        }
+    });
+}
+
+async function carregarTelaVerLivros() {
+    const gradeLivros = document.getElementById("grade-livros");
+    const inputBusca = document.getElementById("buscar-livro");
+
+    if (!gradeLivros) return;
+
+    let livrosCache = [];
+
+    function criarLinhaDetalhe(rotulo, valor) {
+        const linha = document.createElement("div");
+        linha.className = "linha-detalhe";
+
+        const span = document.createElement("span");
+        const strong = document.createElement("strong");
+        strong.textContent = rotulo;
+
+        span.append(strong, document.createTextNode(` ${valor ?? ""}`));
+        linha.appendChild(span);
+        return linha;
+    }
+
+    function criarItemLocalizacao(prefixo, valor) {
+        const span = document.createElement("span");
+        const strong = document.createElement("strong");
+        strong.textContent = valor || "-";
+        span.append(document.createTextNode(`${prefixo} `), strong);
+        return span;
+    }
+
+    function criarCardLivro(livro) {
+        const card = document.createElement("div");
+        card.className = "card-livro";
+
+        const qtdDisp = Number(livro.qtd_disponivel ?? 0);
+        const qtdEst = Number(livro.qtd_estoque ?? 0);
+        const disponivel = qtdDisp > 0;
+
+        const topo = document.createElement("div");
+        topo.className = "topo-card-livro";
+
+        const titulo = document.createElement("h3");
+        titulo.textContent = livro.nome ?? "";
+
+        const status = document.createElement("span");
+        status.className = disponivel ? "status-livro disponivel" : "status-livro indisponivel";
+        status.textContent = disponivel ? "Disponível" : "Indisponível";
+
+        topo.append(titulo, status);
+
+        const divAutor = document.createElement("div");
+        divAutor.className = "autor-livro";
+        const spanAutor = document.createElement("span");
+        spanAutor.textContent = livro.autor ?? "";
+        divAutor.appendChild(spanAutor);
+
+        const divDetalhes = document.createElement("div");
+        divDetalhes.className = "detalhes-livro";
+        divDetalhes.append(
+            criarLinhaDetalhe("Editora:", livro.editora || "-"),
+            criarLinhaDetalhe("Ano:", livro.ano || "-"),
+            criarLinhaDetalhe("Disponíveis:", `${qtdDisp} de ${qtdEst} exemplares`)
+        );
+
+        const divLocal = document.createElement("div");
+        divLocal.className = "box-localizacao";
+        divLocal.append(
+            criarItemLocalizacao("Corredor", livro.corredor),
+            criarItemLocalizacao("Estante", livro.estante),
+            criarItemLocalizacao("Prateleira", livro.prateleira)
+        );
+
+        const divAcoes = document.createElement("div");
+        divAcoes.className = "acoes-card-livro";
+
+        const btnPedir = document.createElement("button");
+        btnPedir.type = "button";
+        btnPedir.className = "btn-pedir";
+        btnPedir.textContent = "Pedir";
+        btnPedir.disabled = !disponivel;
+
+        btnPedir.addEventListener("click", () => {
+            const nome = encodeURIComponent(livro.nome || "");
+            const autor = encodeURIComponent(livro.autor || "");
+            window.location.href = `novo_pedidos.html?livro=${nome}&autor=${autor}`;
+        });
+
+        const btnExcluir = document.createElement("button");
+        btnExcluir.type = "button";
+        btnExcluir.className = "btn-excluir";
+        btnExcluir.textContent = "Excluir";
+
+        btnExcluir.addEventListener("click", async () => {
+            try {
+                await excluirLivro(livro.id_livro);
+                livrosCache = await carregarLivros();
+                aplicarFiltro();
+            } catch (erro) {
+                alert(erro.message || "Erro ao excluir livro.");
+            }
+        });
+
+        divAcoes.append(btnPedir, btnExcluir);
+
+        card.append(topo, divAutor, divDetalhes, divLocal, divAcoes);
+        return card;
+    }
+
+    function renderizarLivros(lista) {
+        gradeLivros.replaceChildren();
+
+        if (lista.length === 0) {
+            const aviso = document.createElement("p");
+            aviso.textContent = "Nenhum livro encontrado.";
+            gradeLivros.appendChild(aviso);
+            return;
+        }
+
+        lista.forEach((livro) => {
+            gradeLivros.appendChild(criarCardLivro(livro));
+        });
+    }
+
+    function aplicarFiltro() {
+        const termo = (inputBusca?.value || "").trim().toLowerCase();
+        if (!termo) {
+            renderizarLivros(livrosCache);
+            return;
+        }
+
+        const filtrados = livrosCache.filter((livro) => {
+            const nome = String(livro.nome || "").toLowerCase();
+            const autor = String(livro.autor || "").toLowerCase();
+            return nome.includes(termo) || autor.includes(termo);
+        });
+
+        renderizarLivros(filtrados);
+    }
+
+    if (inputBusca) {
+        inputBusca.addEventListener("input", aplicarFiltro);
+    }
+
+    try {
+        livrosCache = await carregarLivros();
+        renderizarLivros(livrosCache);
+    } catch (erro) {
+        console.error("Erro ao carregar livros:", erro);
+        gradeLivros.replaceChildren();
+        const aviso = document.createElement("p");
+        aviso.textContent = "Erro ao carregar livros da API.";
+        gradeLivros.appendChild(aviso);
+    }
+}
+
+function gerarIniciais(nome) {
+    const partes = String(nome || "").trim().split(/\s+/).filter(Boolean);
+    if (partes.length === 0) return "--";
+    if (partes.length === 1) return partes[0].slice(0, 2).toUpperCase();
+    return `${partes[0][0]}${partes[partes.length - 1][0]}`.toUpperCase();
+}
+
+async function carregarTelaPerfil() {
+    const elNomeCompleto = document.getElementById("perfil-nome");
+    const elEmail = document.getElementById("perfil-email");
+    const elTelefone = document.getElementById("perfil-telefone");
+    const elCpf = document.getElementById("perfil-cpf");
+    const elCargo = document.getElementById("perfil-cargo");
+    const elSenha = document.getElementById("valor-senha");
+    const elAvatar = document.getElementById("avatar-iniciais");
+    const elNomeTopo = document.getElementById("nome-exibicao-perfil");
+    const btnVerSenha = document.querySelector(".btn-ver-senha");
+    const btnSair = document.querySelector(".btn-editar-perfil");
+
+    if (!elNomeCompleto && !elEmail) return;
+
+    let senhaReal = "";
+    let senhaVisivel = false;
+
+    function aplicarMascaraSenha() {
+        if (!elSenha) return;
+        const oculta = "*".repeat(senhaReal.length || 6);
+        elSenha.textContent = senhaVisivel ? senhaReal : oculta;
+        if (btnVerSenha) {
+            btnVerSenha.textContent = senhaVisivel ? "Ocultar senha" : "Ver senha";
+        }
+    }
+
+    if (btnVerSenha) {
+        btnVerSenha.addEventListener("click", () => {
+            senhaVisivel = !senhaVisivel;
+            aplicarMascaraSenha();
+        });
+    }
+
+    if (btnSair) {
+        btnSair.addEventListener("click", () => {
+            localStorage.removeItem("id_bibliotecaria_ativa");
+            window.location.href = "tela_login.html";
+        });
+    }
+
+    try {
+        const idSalvo = localStorage.getItem("id_bibliotecaria_ativa");
+        const resposta = idSalvo
+            ? await requisicaoApi(`/bibliotecarias/${idSalvo}`)
+            : await requisicaoApi("/bibliotecarias");
+
+        const bib = Array.isArray(resposta) ? resposta[0] : resposta;
+        if (!bib) {
+            aplicarMascaraSenha();
+            return;
+        }
+
+        const nome = bib.nome ?? "";
+        const email = bib.email ?? "";
+        const telefone = bib.telefone ?? "";
+        const cpf = bib.cpf ?? bib.identificacao ?? "";
+        const cargo = bib.cargo ?? "Bibliotecária";
+
+        if (elNomeCompleto) elNomeCompleto.textContent = nome;
+        if (elNomeTopo) elNomeTopo.textContent = nome;
+        if (elAvatar) elAvatar.textContent = gerarIniciais(nome);
+        if (elEmail) elEmail.textContent = email;
+        if (elTelefone) elTelefone.textContent = telefone;
+        if (elCpf) elCpf.textContent = cpf;
+        if (elCargo) elCargo.textContent = cargo;
+
+        const senhaApi = bib.senha ?? bib.password;
+        if (senhaApi !== undefined && senhaApi !== null && String(senhaApi).trim() !== "") {
+            senhaReal = String(senhaApi).trim();
+        } else if (elSenha) {
+            senhaReal = elSenha.textContent.trim();
+        }
+
+        aplicarMascaraSenha();
+    } catch (erro) {
+        console.error("Erro ao carregar perfil:", erro);
+        if (elSenha) {
+            senhaReal = elSenha.textContent.trim();
+        }
+        aplicarMascaraSenha();
+    }
+}
+
+function configurarLogin() {
+    const btnLogin = document.getElementById("btn-login") || document.querySelector(".botao_login button");
+    const inputSenha = document.getElementById("login-senha");
+    const btnToggleSenha = document.getElementById("btn-toggle-senha");
+
+    if (btnToggleSenha && inputSenha) {
+        btnToggleSenha.addEventListener("click", () => {
+            const estaVisivel = inputSenha.type === "text";
+            inputSenha.type = estaVisivel ? "password" : "text";
+
+            const iconeAtual = document.getElementById("icone-olho-login");
+            if (iconeAtual) {
+                const novoIcone = document.createElement("i");
+                novoIcone.id = "icone-olho-login";
+                novoIcone.setAttribute("data-lucide", estaVisivel ? "eye" : "eye-off");
+                iconeAtual.replaceWith(novoIcone);
+
+                if (window.lucide && typeof window.lucide.createIcons === "function") {
+                    window.lucide.createIcons();
+                }
+            }
+        });
+    }
+
+    if (!btnLogin) return;
+
+    btnLogin.addEventListener("click", async () => {
+        const inputEmail = document.getElementById("login-email");
+
+        const email = inputEmail ? inputEmail.value.trim() : "";
+        const senha = inputSenha ? inputSenha.value.trim() : "";
+
+        if (!email || !senha) {
+            alert("Preencha o e-mail e a senha.");
+            return;
+        }
+
+        try {
+            const bib = await requisicaoApi("/bibliotecarias/login", {
+                method: "POST",
+                body: JSON.stringify({ email, senha }),
+            });
+
+            if (bib && bib.id_bibliotecaria !== undefined) {
+                localStorage.setItem("id_bibliotecaria_ativa", String(bib.id_bibliotecaria));
+            }
+
+            window.location.href = "inicio.html";
+        } catch (erro) {
+            alert(erro.message || "E-mail ou senha inválidos.");
         }
     });
 }

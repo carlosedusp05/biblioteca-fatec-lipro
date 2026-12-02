@@ -14,7 +14,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-
 @RestController
 @RequestMapping("/api/pedidos")
 @CrossOrigin(origins = "*")
@@ -24,6 +23,17 @@ public class PedidoController {
 
     public PedidoController(JdbcTemplate jdbcTemplate) {
         this.jdbcTemplate = jdbcTemplate;
+    }
+
+    private int parseIntSeguro(Object valor, int padrao) {
+        if (valor == null) return padrao;
+        try {
+            String texto = valor.toString().trim();
+            if (texto.isEmpty()) return padrao;
+            return Integer.parseInt(texto);
+        } catch (NumberFormatException e) {
+            return padrao;
+        }
     }
 
     @GetMapping
@@ -51,7 +61,6 @@ public class PedidoController {
 
     @GetMapping("/{id}")
     public ResponseEntity<Object> buscarPorId(@PathVariable int id) {
-
         String sql = """
             SELECT id_cliente, id_livro, id_bibliotecaria, quantidade, data_pedido, data_devolucao
             FROM tb_pedidos
@@ -61,8 +70,8 @@ public class PedidoController {
         var lista = jdbcTemplate.queryForList(sql, id);
 
         if (lista.isEmpty()) {
-                return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                        .body(Map.of("erro", "Pedido não encontrado."));
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body(Map.of("erro", "Pedido não encontrado."));
         }
         return ResponseEntity.ok(lista.get(0));
     }
@@ -76,7 +85,7 @@ public class PedidoController {
         String autorLivro = dados.get("autor_livro") != null ? dados.get("autor_livro").toString().trim() : "";
         String dataPedido = dados.get("data_pedido") != null ? dados.get("data_pedido").toString().trim() : "";
         String dataDevolucao = dados.get("data_devolucao") != null ? dados.get("data_devolucao").toString().trim() : "";
-        int quantidade = dados.get("quantidade") != null ? Integer.parseInt(dados.get("quantidade").toString()) : 1;
+        int quantidade = parseIntSeguro(dados.get("quantidade"), 1);
 
         if (nomeCliente.isEmpty() || telefoneCliente.isEmpty() || nomeLivro.isEmpty()
                 || dataPedido.isEmpty() || dataDevolucao.isEmpty() || quantidade <= 0) {
@@ -128,8 +137,7 @@ public class PedidoController {
                     .body(Map.of("erro", "Estoque disponível insuficiente para este pedido."));
         }
 
-        // 3. Insere pedido com bibliotecária padrão (id 1) e baixa o estoque
-        int idBibliotecaria = 1;
+        int idBibliotecaria = parseIntSeguro(dados.get("id_bibliotecaria"), 1);
 
         jdbcTemplate.update(
                 """
@@ -153,11 +161,9 @@ public class PedidoController {
 
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(Map.of("mensagem", "Pedido registrado com sucesso!"));
-}
+    }
 
-
-
-  @PostMapping
+    @PostMapping
     @Transactional
     public ResponseEntity<Object> criarPedido(@RequestBody Map<String, Object> pedido) {
         if (pedido.get("id_cliente") == null || pedido.get("id_livro") == null
